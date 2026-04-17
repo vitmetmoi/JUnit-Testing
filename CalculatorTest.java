@@ -1,26 +1,16 @@
-public class Calculator {
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-    // Phương thức kiểm tra số nguyên tố
-    public static boolean isPrime(int n) {
-        if (n <= 1) {
-            return false; // rẽ nhánh 1
-        }
+public class CalculatorTest {
 
-        for (int i = 2; i <= Math.sqrt(n); i++) { // vòng lặp
-            if (n % i == 0) {
-                return false; // rẽ nhánh 2
-            }
-        }
-
-        return true; // rẽ nhánh 3
+    @Test
+    public void testIsPrime_basic() {
+        assertFalse(Calculator.isPrime(1)); // đi vào nhánh n <= 1
+        assertTrue(Calculator.isPrime(5)); // đi hết vòng lặp
     }
 
-    // Phương thức tính tổng từ 1 đến n
-    public static int sumToN(int n) {
-        int sum = 0;
-        for (int i = 1; i <= n; i++) { // vòng lặp
-            sum += i;
-        }
-        return sum;
+    @Test
+    public void testSumToN() {
+        assertEquals(15, Calculator.sumToN(5));
     }
 }
